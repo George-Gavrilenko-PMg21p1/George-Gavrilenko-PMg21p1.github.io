@@ -1,0 +1,90 @@
+<script>
+function calculate() 
+{
+  // Получаем выбранный товар
+  let productSelect = document.getElementsByName("product")[0];
+  let selectedProduct = productSelect.options[productSelect.selectedIndex];
+  
+  // Получаем цену из data-атрибута
+  let price = parseFloat(selectedProduct.getAttribute('data-price'));
+  
+  // Получаем количество
+  let quantity = document.getElementsByName("quantity")[0];
+  let count = parseInt(quantity.value);
+  
+  // Проверяем корректность ввода
+  if (isNaN(count) || count <= 0) 
+  {
+    alert("Пожалуйста, введите корректное количество");
+    return false;
+  }
+  
+  // Вычисляем общую стоимость
+  let total = price * count;
+  
+  // Выводим результат в элемент под формой
+  let costResult = document.getElementById("costResult");
+  costResult.innerHTML = `Общая стоимость: ${total} руб. (${price} руб. × ${count} шт.)`;
+  
+  return false;
+}
+
+// Функция для кнопки с уведомлением - теперь показывает стоимость
+function onClick(event) 
+{
+  event.preventDefault();
+  
+  // Получаем текущие значения из формы калькулятора
+  let productSelect = document.getElementsByName("product")[0];
+  let selectedProduct = productSelect.options[productSelect.selectedIndex];
+  let price = parseFloat(selectedProduct.getAttribute('data-price'));
+  let productName = selectedProduct.text.split(' - ')[0];
+  
+  let quantity = document.getElementsByName("quantity")[0];
+  let count = parseInt(quantity.value);
+  
+  // Проверяем корректность ввода
+  if (isNaN(count) || count <= 0) 
+  {
+    alert("Пожалуйста, введите корректное количество в поле калькулятора");
+    return;
+  }
+  
+  // Вычисляем общую стоимость
+  let total = price * count;
+  
+  // Показываем уведомление со стоимостью
+  alert(`Общая стоимость:\n\nТовар: ${productName}\nЦена за шт.: ${price} руб.\nКоличество: ${count} шт.\n\nИтого: ${total} руб.`);
+}
+
+// Обработчик загрузки DOM
+window.addEventListener('DOMContentLoaded', function (event)
+{
+  console.log("DOM fully loaded and parsed");
+  let b = document.getElementById("my-button");
+  b.addEventListener("click", onClick);
+});
+</script>  
+
+<!-- Калькулятор стоимости -->
+<h3>Калькулятор стоимости</h3>
+<form>
+  <label>Выберите товар:</label><br>
+  <select name="product">
+    <option value="product1" data-price="10000">Ноутбук - 10000 руб.</option>
+    <option value="product2" data-price="200">Мышь - 200 руб.</option>
+    <option value="product3" data-price="500">Клавиатура - 500 руб.</option>
+    <option value="product4" data-price="1500">Монитор - 1500 руб.</option>
+  </select>
+  
+  <br><br>
+  
+  <label>Количество:</label><br>
+  <input name="quantity" type="number" value="1" min="1">
+
+</form>
+
+<!-- Кнопка с уведомлением о стоимости -->
+<button id="my-button" style="margin-top: 20px; padding: 10px; background-color: #0000FF; color: white; border: none; border-radius: 4px; font-weight: bold;">
+  Показать общую стоимость
+</button>
